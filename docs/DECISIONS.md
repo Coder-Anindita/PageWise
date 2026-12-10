@@ -3,7 +3,7 @@
 | # | Area | Choice | Why |
 |---|------|--------|-----|
 | D1 | Build order | Core + eval first, app last | Eval is the differentiator; avoids rewrites |
-| D2 | Test docs | _TBD_ | Text PDF, 50–150 pages, a domain I understand |
+| D2 | Test doc | Jurafsky & Martin, *Speech and Language Processing*, Ch. 7 "Transformers and Pretraining" (34 pages) | Real text layer, a domain I understand (LLMs), varied content: prose, figures, math, references |
 | D3 | Language | Python + LangChain + LangGraph | Best RAG/eval ecosystem |
 | D4 | Vector store | Qdrant (Docker) | Metadata filters, persistence, production-ready. Rejected FAISS (no real filtering), Chroma, pgvector |
 | D5 | Embeddings | OpenAI `text-embedding-3-small` (1536-d) | Cheap, solid baseline. Never change mid-experiment |
