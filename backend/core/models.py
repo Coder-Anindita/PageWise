@@ -31,6 +31,20 @@ class Chunk(BaseModel):
         return self
 
 
+class Citation(BaseModel):
+    """One piece of evidence the LLM used for its answer."""
+
+    source_id: int = Field(description="Number of the source in the context, e.g. 2 for [2]")
+    quote: str = Field(description="Short sentence copied word for word from that source")
+
+
+class Answer(BaseModel):
+    """What the LLM returns (we ask for this shape with with_structured_output)."""
+
+    answer: str = Field(description="The answer, with [n] markers after the facts that come from source n")
+    citations: list[Citation] = Field(description="The sources used. Empty if the answer is not in the document")
+
+
 def make_chunk_id(doc_id: str, strategy: str, index: int) -> str:
     """Stable id: same document + strategy + position -> same id every run."""
     return f"{doc_id}:{strategy}:{index}"
