@@ -66,14 +66,14 @@ Stack: Python · LangChain/LangGraph · OpenAI (`text-embedding-3-small`, `gpt-6
 - [x] **35** Embed 4 sentences: 2 that mean the same thing in different words, and 2 unrelated ones. Print the similarity matrix — ✓ the same-meaning pair scores highest
 - [x] **36** `core/embed.py`: `embed_texts(texts)` in batches of 100 — ✓ N texts give N vectors
 - [x] **37** Embed all `fixed_500` chunks and save the vectors to `data/chunks/fixed_500.npy`, so you don't pay to embed them again
-- [ ] **38** 💾 "embeddings"
+- [x] **38** 💾 "embeddings"
 
 ## Stage 5 — Retrieval (in memory, no database)
 *Goal: given a question, automatically find the chunks that answer it.*
-- [ ] **39** `core/retrieve_memory.py`: `search(query, chunks, vectors, k)` → top-k `(chunk, score)` by cosine similarity
-- [ ] **40** `scratch/05_search.py`: try 5 questions, print the top 3 with page and score, and note in `notes.md` whether they make sense
-- [ ] **41** Sanity test: copy a sentence from one chunk and search for it — ✓ that chunk comes back at rank 1
-- [ ] **42** 💾 "in-memory retrieval"
+- [x] **39** `core/retrieve_memory.py`: `search(query, chunks, vectors, k)` → top-k `(chunk, score)` by cosine similarity
+- [x] **40** `scratch/05_search.py`: try 5 questions, print the top 3 with page and score, and note in `notes.md` whether they make sense
+- [x] **41** Sanity test: copy a sentence from one chunk and search for it — ✓ that chunk comes back at rank 1
+- [x] **42** 💾 "in-memory retrieval"
 
 ## Stage 6 — Grounded answers from retrieved chunks 🎉 (first end-to-end RAG)
 *Goal: the retriever picks the context, and the LLM answers only from it, with citations.*

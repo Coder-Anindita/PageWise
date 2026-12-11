@@ -42,6 +42,14 @@ def embed_texts(texts: list[str], batch_size: int = BATCH_SIZE, embedder=None) -
     return vectors
 
 
+def embed_query(text: str, embedder=None) -> list[float]:
+    """Embed one question (same model as the chunks, otherwise scores mean nothing)."""
+    if embedder is None:
+        load_dotenv()
+        embedder = OpenAIEmbeddings(model=EMBEDDING_MODEL)
+    return embedder.embed_query(text)
+
+
 def embed_chunks_file(json_path: Path, force: bool = False, embedder=None) -> np.ndarray:
     """Embed the chunks in a JSON file and save the vectors next to it as .npy.
 

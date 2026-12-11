@@ -83,3 +83,24 @@ Can't fix without layout info. Low impact.
 4. Drop runs of tiny lines (figure labels)
 5. Replace remaining `\n` with spaces
 6. Collapse repeated spaces
+
+---
+
+## First retrieval check (task 40) — `fixed_500`, in-memory cosine search
+Script: `backend/scratch/05_search.py` · 187 chunks · top 3 per question
+
+| # | Question | Top 3 (score, page) | Makes sense? |
+|---|---|---|---|
+| 1 | Why do transformers need positional embeddings? | 0.652 p.17 · 0.631 p.1–2 · 0.622 p.29 | 🟡 **Partly.** All on topic, but none is *the* passage that introduces positional embeddings (p.15–16, ranks 8–16). #1 is about long positions being poorly trained. The question says "why" but the chunks mostly say "what". |
+| 2 | What is the residual stream? | 0.626 p.8 · 0.526 p.12 · 0.387 p.11 | ✅ **Yes.** #1 is the definition. Clear gap between #1 and #3. |
+| 3 | How does temperature sampling work? | 0.542 p.23 · 0.482 p.23–24 · 0.453 p.22 | ✅ **Yes.** All from the sampling section. #2 is mostly figure numbers (logits/softmax table). |
+| 4 | Which paper introduced layer normalization? | 0.617 p.34 · 0.547 p.10 · 0.524 p.11 | ❌ **No.** #1 is the **wrong paper** (Zhang & Sennrich 2019, *RMS* layer norm). The right entry (Ba, Kiros & Hinton 2016) is only **rank 16**, because its chunk is half exercise text from p.32. #2–3 explain layer norm but don't name the paper. |
+| 5 | What is the capital of France? (off-topic control) | 0.208 · 0.110 · 0.100 | ✅ **As expected.** Scores far below the real questions (≈0.5–0.65). |
+
+### Takeaways
+- **Scores:** on-topic top hits ≈ **0.54–0.65**, off-topic ≈ **0.2**. A cutoff around **0.3–0.4** could later detect "the document doesn't cover this" → answer "I don't know".
+- **Word cuts hurt a bit:** chunks start mid-word (`itial positions`, `st converted`, `yer normalizations`). Overlap / recursive chunking should help (D10).
+- **Mixed chunks hurt:** a 500-char window that spans two unrelated sections (exercises + references) dilutes the vector → Q4 failed.
+- **Bibliography:** reference entries look alike (author, year, title), so a similar-looking wrong entry can win. This is the risk flagged in noise item #9 above. Watch it in the eval.
+- **Figure noise** (`1.2 0.9 0.1 -0.5 logits .44 .33`) still ends up in chunks and can rank high.
+- ➡️ **Eval ideas:** Q4 (layer norm paper) and Q1 (why positional embeddings) are good hard questions for the gold set.
