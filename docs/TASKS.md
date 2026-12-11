@@ -50,22 +50,22 @@ Stack: Python · LangChain/LangGraph · OpenAI (`text-embedding-3-small`, `gpt-6
 
 ## Stage 3 — Chunking
 *Goal: split the text into chunks that each know their page and character position.*
-- [ ] **25** Add a Pydantic `Chunk` to `core/models.py`: `chunk_id, doc_id, text, page, start_char, end_char, strategy`. Decide that size is measured in characters and add this as a row in `DECISIONS.md`
-- [ ] **26** In `core/chunking.py`, join the pages into `full_text` and keep `page_starts` (the char offset where each page begins)
-- [ ] **27** `page_for_offset(offset)`, plus a test — ✓ offset 0 → page 1, and an offset on page 3 → 3
-- [ ] **28** `chunk_fixed(full_text, size)`, no overlap, filling in the page from `start_char`
-- [ ] **29** Test: joining all chunk texts gives `full_text` again — ✓ `pytest` passes
-- [ ] **30** Add an `overlap` parameter, plus a test that each chunk starts `overlap` characters before the previous one ends — ✓ passes
-- [ ] **31** Save `fixed_500` chunks to `data/chunks/fixed_500.json` and read 10 of them yourself
-- [ ] **32** 💾 "fixed chunker"
+- [x] **25** Add a Pydantic `Chunk` to `core/models.py`: `chunk_id, doc_id, text, page, start_char, end_char, strategy`. Decide that size is measured in characters and add this as a row in `DECISIONS.md`
+- [x] **26** In `core/chunking.py`, join the pages into `full_text` and keep `page_starts` (the char offset where each page begins)
+- [x] **27** `page_for_offset(offset)`, plus a test — ✓ offset 0 → page 1, and an offset on page 3 → 3
+- [x] **28** `chunk_fixed(full_text, size)`, no overlap, filling in the page from `start_char`
+- [x] **29** Test: joining all chunk texts gives `full_text` again — ✓ `pytest` passes
+- [x] **30** Add an `overlap` parameter, plus a test that each chunk starts `overlap` characters before the previous one ends — ✓ passes
+- [x] **31** Save `fixed_500` chunks to `data/chunks/fixed_500.json` and read 10 of them yourself
+- [x] **32** 💾 "fixed chunker"
 
 ## Stage 4 — Embeddings (understand semantic search)
 *Goal: see for yourself how meaning becomes numbers.*
-- [ ] **33** `scratch/04_embed.py`: embed "hello" — ✓ prints `1536`
-- [ ] **34** Write `cosine_similarity(a, b)` with numpy
-- [ ] **35** Embed 4 sentences: 2 that mean the same thing in different words, and 2 unrelated ones. Print the similarity matrix — ✓ the same-meaning pair scores highest
-- [ ] **36** `core/embed.py`: `embed_texts(texts)` in batches of 100 — ✓ N texts give N vectors
-- [ ] **37** Embed all `fixed_500` chunks and save the vectors to `data/chunks/fixed_500.npy`, so you don't pay to embed them again
+- [x] **33** `scratch/04_embed.py`: embed "hello" — ✓ prints `1536`
+- [x] **34** Write `cosine_similarity(a, b)` with numpy
+- [x] **35** Embed 4 sentences: 2 that mean the same thing in different words, and 2 unrelated ones. Print the similarity matrix — ✓ the same-meaning pair scores highest
+- [x] **36** `core/embed.py`: `embed_texts(texts)` in batches of 100 — ✓ N texts give N vectors
+- [x] **37** Embed all `fixed_500` chunks and save the vectors to `data/chunks/fixed_500.npy`, so you don't pay to embed them again
 - [ ] **38** 💾 "embeddings"
 
 ## Stage 5 — Retrieval (in memory, no database)
